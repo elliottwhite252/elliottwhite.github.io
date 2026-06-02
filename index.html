@@ -164,26 +164,78 @@
     }
 
     /* CASE STUDIES */
-    .case-studies-placeholder {
-      background: white;
-      border: 1px solid var(--rule);
-      border-radius: 4px;
-      padding: 40px;
-      text-align: center;
+    .case-study {
+      padding: 36px 0;
+      border-bottom: 1px solid var(--rule);
     }
 
-    .case-studies-placeholder p {
-      color: var(--mid);
-      font-size: 0.9375rem;
+    .case-study:last-child { border-bottom: none; }
+
+    .case-study-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
     }
 
-    .case-studies-placeholder .label {
-      font-size: 0.75rem;
+    .case-study-tag {
+      font-size: 0.6875rem;
       font-family: var(--mono);
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--rule);
+      color: var(--mid);
+      background: white;
+      border: 1px solid var(--rule);
+      padding: 3px 8px;
+      border-radius: 2px;
+    }
+
+    .case-study h3 {
+      font-size: 1.125rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
       margin-bottom: 12px;
+    }
+
+    .case-study p {
+      font-size: 0.9375rem;
+      color: var(--mid);
+      margin-bottom: 20px;
+    }
+
+    .case-study-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .stack-item {
+      font-size: 0.75rem;
+      font-family: var(--mono);
+      color: var(--ink);
+      background: white;
+      border: 1px solid var(--rule);
+      padding: 4px 10px;
+      border-radius: 2px;
+    }
+
+    .case-study-section {
+      margin-top: 20px;
+    }
+
+    .case-study-section h4 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 8px;
+    }
+
+    .case-study-section p {
+      margin-bottom: 0;
     }
 
     /* SKILLS */
@@ -366,9 +418,37 @@
     <!-- CASE STUDIES -->
     <section id="case-studies">
       <h2>Selected Work</h2>
-      <div class="case-studies-placeholder">
-        <p class="label">Coming soon</p>
-        <p>Case studies covering the favorited localization program, Zendesk KB automation pipeline, and AI documentation tooling are in progress.</p>
+      <div class="case-study">
+        <div class="case-study-meta">
+          <span class="case-study-tag">Automation</span>
+          <span class="case-study-tag">Proof of Concept</span>
+          <span class="case-study-tag">2025</span>
+        </div>
+        <h3>AI-Powered Documentation Pipeline</h3>
+        <p>At favorited, every engineering PR created a documentation lag. Developers shipped features faster than docs could follow, leaving the knowledge base perpetually behind. I designed and built a proof-of-concept pipeline to close that gap automatically.</p>
+
+        <div class="case-study-section">
+          <h4>The Problem</h4>
+          <p>Manual documentation after every pull request was slow, inconsistent, and easy to deprioritize. There was no scalable way for a single technical writer to keep pace with an active engineering team.</p>
+        </div>
+
+        <div class="case-study-section">
+          <h4>What I Built</h4>
+          <p>A GitHub Actions workflow that triggers on merged PRs, extracts the diff and PR metadata, passes it to the Claude API with a structured documentation prompt, and pushes a draft article to GitBook for review. The pipeline eliminated manual first-draft writing entirely, reduced time between code ship and doc publish, and improved overall documentation coverage across the codebase.</p>
+        </div>
+
+        <div class="case-study-section">
+          <h4>Outcome</h4>
+          <p>Validated as a proof of concept. The pipeline demonstrated that AI-assisted documentation generation was viable within our existing GitHub + GitBook infrastructure, with drafts requiring only light editorial review before publish.</p>
+        </div>
+
+        <div class="case-study-stack">
+          <span class="stack-item">GitHub Actions</span>
+          <span class="stack-item">Claude API</span>
+          <span class="stack-item">GitBook</span>
+          <span class="stack-item">Node.js</span>
+          <span class="stack-item">REST API</span>
+        </div>
       </div>
     </section>
 
